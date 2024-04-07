@@ -19,6 +19,7 @@
 * Informe
 * Repo Frontend
 * Repo Backend
+* Diseño UI
 
 ## INFORME:
 * Introducción: Explicar
