@@ -69,9 +69,9 @@ CREATE TABLE workshops(
     workdescription VARCHAR(255),
     idinstructor VARCHAR(20) NOT NULL,
     costfirst DECIMAL(4,2) UNSIGNED NOT NULL,
-    costsecond DECIMAL(4,2) UNSIGNED DEFAULT(0),
-    costthird DECIMAL(4,2) UNSIGNED DEFAULT(0),
-    schedule VARCHAR(50) NOT NULL,
+    costsecond DECIMAL(4,2) UNSIGNED NOT NULL DEFAULT 0,
+    costthird DECIMAL(4,2) UNSIGNED NOT NULL DEFAULT 0, 
+    workshopschedule VARCHAR(50) NOT NULL,
     startsin DATE NOT NULL,
     endsin DATE NOT NULL,
     capacity TINYINT UNSIGNED NOT NULL,
@@ -86,17 +86,15 @@ CREATE TABLE inscriptions(
     date DATE NOT NULL,
     cost DECIMAL(4,2) UNSIGNED NOT NULL,
     state ENUM('PRE-INSCRITO','INSCRITO','RETIRADO','CULMINADO','ADEUDADO') NOT NULL,
-    -- virtual documents
-    isrequiredfirstdoc BOOL NOT NULL DEFAULT(FALSE),
+    isrequiredfirstdoc BOOLEAN NOT NULL DEFAULT FALSE,
     namefirstdoc VARCHAR(20),
     filefirstdoc VARCHAR(99),
-    isrequiredseconddoc BOOL NOT NULL DEFAULT(FALSE),
+    isrequiredseconddoc BOOLEAN NOT NULL DEFAULT FALSE,
     nameseconddoc VARCHAR(20),
     fileseconddoc VARCHAR(99),
-    isrequiredthirddoc BOOL NOT NULL DEFAULT(FALSE),
+    isrequiredthirddoc BOOLEAN NOT NULL DEFAULT FALSE,
     namethirddoc VARCHAR(20),
     filethirddoc VARCHAR(99),
-    -- virtual documents
     FOREIGN KEY (idworkshop) REFERENCES workshops(idworkshop),
     FOREIGN KEY (idstudent) REFERENCES people(documentnumber)
 );
@@ -109,4 +107,6 @@ CREATE TABLE payments(
     state ENUM('PENDIENTE','CONFORME') NOT NULL,
     FOREIGN KEY (idinscription) REFERENCES inscriptions(idinscription)
 );
+
+`
 
